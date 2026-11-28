@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My DOM Practice</title>
+</head>
+
+<body>
+    <ul>
+        <li id="microsoft"></li>
+    </ul>
+    <button id="hello">Hello</button>
+    <button id="mode">Light / Dark Mode</button>
+    <button id="showProfile">Show My Profile</button>
+
+    <script>
+        const listdom = document.getElementById("microsoft");
+        const atag = document.createElement("a");
+        atag.href = "https://microsoft.com";
+        atag.innerText = "Microsoft Link";
+
+        listdom.appendChild(atag);
+        const helloButton = document.getElementById("hello");
+        helloButton.onclick = function () {
+            console.log("Hello 2nd time");
+        };
+        helloButton.addEventListener("click", function () {
+            console.log("Hello 3rd time");
+
+            document.body.style.backgroundColor = "red";
+        });
+        const modeButton = document.getElementById("mode");
+
+        modeButton.addEventListener("click", function () {
+
+            if (document.body.style.backgroundColor === "black") {
+                document.body.style.backgroundColor = "white";
+                document.body.style.color = "black";
+
+            } else {
+
+                document.body.style.backgroundColor = "black";
+                document.body.style.color = "white";
+
+            }
+
+        });
+        const profileButton = document.getElementById("showProfile");
+        profileButton.addEventListener("click", function () {
+            const div = document.createElement("div");
+            const h2 = document.createElement("h2");
+            h2.innerText = "Kanishka Devi";
+            const p = document.createElement("p");
+            p.innerText = "B.Tech CSE Student";
+
+            const myimg = document.createElement("img");
+            myimg.src = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxFQZrZidFe-Ta1K6K8KTcyvPJUBn_QY_ArVRlIpuMeA&s=10";
+            myimg.style.width = "150px";
+
+            div.appendChild(myimg);
+            div.appendChild(h2);
+            div.appendChild(p);
+            document.body.appendChild(div);
+        });
+        function createCard(userProfile) {
+
+    const div = document.createElement("div");
+    const email = document.createElement("p");
+    email.innerText = userProfile.email;
+    email.style.padding = "20px";
+    const myimg = document.createElement("img");
+    div.appendChild(myimg);
+    div.appendChild(email);
+
+    return div;
+        }
+     
+
+document.getElementById("showProfile").addEventListener("click", function () {
+    const userProfile = {
+        email: "kanishka@example.com"
+    };
+    const card = createCard(userProfile);
+    document.body.appendChild(card);
+    div.appendChild(email);
+
+});
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+
+    <h1 id="title">
+        Web Technologies
+        <span style="display:none">this is best web</span>
+    </h1>
+
+    <ul>
+        <li class="list">html</li>
+        <li class="list">css</li>
+        <li class="list">javascript</li>
+    </ul>
+
+    <ol id="location">
+        <li>mohali</li>
+        <li>chd</li>
+        <li>delhi</li>
+    </ol>
+
+    <script>
+        function createli(textofli) {
+            const li = document.createElement("li");
+            li.innerText = textofli;
+            const parent = document.getElementById("location");
+            parent.appendChild(li);
+        }
+        createli("punjab");
+    </script>
+
+</body>
+</html>
